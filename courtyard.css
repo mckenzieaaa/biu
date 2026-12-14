@@ -19,3 +19,82 @@ body[data-mode=tactics] #hud,body[data-mode=tactics] #objective,body[data-mode=t
 .tac-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.tac-bar button{font-size:11px;padding:4px 2px}.tac-bar small{display:block;font-size:9px;opacity:.8}.tac-bar button:disabled{opacity:.45}.tac-bar button[aria-pressed=true]{background:#a97a92;color:#fff4e5}
 .tac-footer{margin-top:8px;line-height:1.5}.tac-footer small{color:#8d6b69}.tac-end{white-space:nowrap;background:#9b6f82!important;color:#fff2dc!important}
 @media(max-width:550px){.tac-panel{padding:5px;border-width:13px;border-image-width:13px}.tac-bar{grid-template-columns:repeat(5,minmax(0,1fr))}.tac-cell b{font-size:8px}.tac-footer{font-size:10px}.tac-cell{height:clamp(34px,7dvh,59px)}}
+
+/* Ink and warm paper */
+:root{--ink:#161616;--paper:#fffef9;--muted:#545454;--line:1.5px solid var(--ink)}
+body .paper,#dialogue.paper,#objective.paper,.title-card,#toast,#counterNotice,
+body button:not(.tac-cell),.menu button.secondary,body #controls button.action{
+ border:var(--line);border-image:none;background:var(--paper);color:var(--ink);
+ border-radius:18px;filter:none;box-shadow:none;outline-offset:3px
+}
+body button:focus-visible{outline:2px solid var(--ink)}
+body button:not(.tac-cell):enabled:hover,#controls button.action:enabled:hover{background:#efeee8}
+body .entries button:first-child,.tac-bar button[aria-pressed=true],body .tac-end{
+ background:var(--ink)!important;color:white!important
+}
+body .entries button:first-child:hover,body .tac-end:hover{background:#383838!important}
+button svg,.fruit{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#overlay{background:#16161640;backdrop-filter:blur(3px)}
+#overlay.title-view{background:none!important;padding:5vw!important}
+.title-card{outline:none;text-align:center;width:min(308px,90vw);padding:28px;border-radius:30px;max-height:92dvh;overflow:auto}
+.title-card:before,.chapter-tag,.status .small,#condition,#chapterStep,#objective small,#interactBtn:disabled,.action b,nav kbd{display:none}
+.title-card .fruit{width:46px;height:42px;stroke-width:2.2}
+.title-card h1{font-weight:800;line-height:1.2;font-family:inherit;font-size:44px;color:var(--ink);letter-spacing:.13em;margin:8px 0}
+.entries{display:grid;gap:8px;margin-top:24px}
+.entries button{padding:11px;font-size:14px}
+#hud{justify-content:flex-end}
+.status{display:none}
+body[data-mode=combat] .status{display:flex;margin-right:auto;width:146px;padding:7px 11px}
+.status img{width:30px;height:42px}
+.status b,#enemyHud strong,#objective b{font:600 14px/1.4 sans-serif;margin:2px 0}
+.health-track,.enemy-track{background:#e1e0db;height:5px}
+.health-track i,.enemy-track i{background:var(--ink)}
+nav button,#objective.paper{display:flex;align-items:center;gap:7px;padding:10px 14px;width:auto}
+#objective.paper{max-width:min(340px,65vw);border-radius:22px}
+#controls .action,#controls #interactBtn{width:64px;height:64px;border-radius:50%!important}
+.action span{font:600 13px/1.3 sans-serif}
+.action kbd{position:static;display:block;margin:3px auto 0;font-size:10px}
+#moveHint{color:var(--ink);background:var(--paper);border:var(--line);pointer-events:none}
+body[data-mode=explore] #moveHint{animation:hint 6s forwards}
+@keyframes hint{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+body:not([data-mode=explore]) #moveHint,body:not([data-mode=explore]):not([data-mode=combat]) :is(#hud,#objective,#controls,#enemyHud,#counterNotice){visibility:hidden}
+#enemyHud{padding:8px 14px 12px}
+#enemyHud small,#speaker,.menu p,.menu .note,.menu .secondary,.choice small,.eyebrow,#sceneLabel,.journal-sections b,.journal-sections h3,.end-record b,.end-record small,.tac-header strong,.tac-note{color:var(--ink)}
+#dialogue.paper{padding:20px 26px;width:min(780px,94vw);max-height:92dvh;overflow:auto}
+.portrait-wrap{overflow:hidden}
+.portrait-wrap img{width:100%;height:100%;left:0;bottom:0;filter:none}
+#choices button{border-radius:13px}
+.menu,.journal-sections h3,.end-record{border-color:var(--ink);border-style:solid;border-width:0 0 1px}
+.menu h1,.journal-sections h3,#speaker,.end-record b,.tac-header h1{font-family:inherit}
+.tac-overlay{background:#16161648!important}
+.tac-grid{background:none;padding:0}
+.tac-cell{background:#f3f2ed;color:var(--ink);border:1px solid #aaa;border-radius:8px}
+.tac-cell.valid{border:1.5px solid var(--ink);box-shadow:none}
+.tac-cell.valid:not(.fire,.oil,.water,.ice,.snare){background:white}
+.tac-cell.valid:hover{background:#deddd5;filter:none}
+.tac-cell b,.training-doll{background:var(--paper);color:var(--ink)}
+.tac-bar button:not(.tac-cell){border-radius:10px}
+.tac-bar button[aria-pressed=true] small{color:white}
+@media(max-height:540px),(max-width:700px){
+ .title-card{padding:15px 22px;width:244px}
+ .title-card .fruit{height:29px;width:32px}
+ .title-card h1{font-size:32px;margin:4px 0}
+ .entries{margin-top:12px;gap:5px}
+ .entries button{padding:8px}
+ #dialogue.paper{padding:12px;gap:10px}
+ nav button,#objective.paper{padding:8px 10px;font-size:12px}
+ #objective b{font-size:12px}
+ #moveHint{display:none}
+ #controls .action,#controls #interactBtn{height:54px;width:54px}
+ #enemyHud{top:8px;width:36vw;padding:5px 8px}
+ body[data-mode=combat] .status{width:105px;padding:6px 9px}
+ .status img{display:none}
+ .status b,#enemyHud strong{font-size:12px}
+ body[data-mode=combat] #objective.paper{max-width:40vw}
+}
+@media(max-width:580px){
+ body[data-mode=combat] #enemyHud{top:66px;width:65vw}
+ body[data-mode=combat] #objective.paper{bottom:90px;max-width:85vw}
+ .journal-sections{grid-template-columns:1fr;gap:0}
+ .portrait-wrap{display:none}
+}
