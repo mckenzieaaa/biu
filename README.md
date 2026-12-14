@@ -21,7 +21,7 @@
 
 ## 文件与检查
 
-`index.html`、`courtyard.js`、`courtyard.css` 为当前游戏。`hero-rig-data.js` 与 `hero-rig.js` 绘制分层银发角色，包含八个连续插值的步态关键姿势、双骨骼腿部、独立靴子和手臂动作。美术资源位于 `assets/`；新增院落与三位 NPC 为绘本风格栅格插画。
+`index.html`、`courtyard.js`、`courtyard.css` 为当前游戏。`hero-rig-data.js` 与 `hero-rig.js` 绘制分层银发角色，按移动距离推进步态，用双骨骼逆向运动学控制腿部，头部以围巾上缘为支点抵消身体摆动。美术资源位于 `assets/`；新增院落与三位 NPC 为绘本风格栅格插画。
 
 在文件目录启动任意静态服务器即可运行，无构建依赖。执行 `node tests/courtyard.cjs` 检查完整剧情路线、物品交付、主动战斗、闪避反击、失败重试、结局与存档。
 
