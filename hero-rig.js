@@ -32,6 +32,30 @@ function hipDrop(foot){
  const horizontal=Math.min(50,Math.abs(foot.x)+3);
  return Math.max(0,57+foot.y-Math.sqrt(60*60-horizontal*horizontal));
 }
+function makeHeroRenderer(g){
+// Draw in head-local coordinates so eyes, blink and smile share one tilt.
+function drawExpression(blink){
+ g.save();
+ g.translate(221,119);
+ g.rotate(-.145);
+ g.lineCap='round';
+ g.lineWidth=3.2;
+ g.strokeStyle='#452833';
+ function eye(x,r){
+  if(blink){
+   g.beginPath();g.moveTo(x-r,2);g.quadraticCurveTo(x,6,x+r,2);g.stroke();
+   return;
+  }
+  g.fillStyle='#302334';
+  g.beginPath();g.ellipse(x,0,r,9.6,0,0,Math.PI*2);g.fill();
+  g.fillStyle='#fffaf1';
+  g.beginPath();g.arc(x-1.5,-4,2.25,0,Math.PI*2);g.fill();
+ }
+ eye(-20,6.7);eye(19,5.5);
+ g.strokeStyle='#823e38';
+ g.beginPath();g.moveTo(-5,22);g.quadraticCurveTo(1,28,8,21);g.stroke();
+ g.restore();
+}
 function drawRigPart(name,transform){const meta=heroRigData.find(q=>q.name===name),im=rigImages[name];if(!meta||!ready(im))return;g.save();if(transform)transform();const b=meta.bounds;g.drawImage(im,...meta.atlas,b[0],b[1],b[2]-b[0],b[3]-b[1]);g.restore()}
 function rigPivot(x,y,a){g.translate(x,y);g.rotate(a);g.translate(-x,-y)}
 function rigLeg(side,pose,bodyY){const near=side==='near',hip={x:near?145:211,y:366+bodyY},rest={x:near?142:213,y:423};const foot={x:rest.x+pose.x,y:rest.y+pose.y};const dx=foot.x-hip.x,dy=foot.y-hip.y,L1=31,L2=30,d=Math.max(.001,Math.min(60.8,Math.hypot(dx,dy))),base=Math.atan2(dy,dx),off=Math.acos(Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),angle=base-off,knee={x:hip.x+Math.cos(angle)*L1,y:hip.y+Math.sin(angle)*L1};
@@ -51,14 +75,30 @@ function drawLayeredHero(x,y,face){const complete=heroRigData.every(q=>ready(rig
  const arms=(near)=>{body();rigPivot(near?137:245,near?210:212,(near?armSwing:-armSwing)-(near?1.03:.35)*spell)};
  const skip=/^(thigh|calf|boot)_/;
  for(const q of heroRigData){const n=q.name;if(skip.test(n)||n==='star_brooch')continue;let tr=body;
- if(n==='hair_back'||n==='hair_front'||n==='face_neck'||n.startsWith('eye_')||n.startsWith('brow_')||n==='mouth')tr=head;
+ if(n==='hair_back'||n==='hair_front'||n==='face_neck')tr=head;
  if(n.startsWith('upperarm_')||n.startsWith('forearm_')||n.startsWith('hand_'))tr=()=>arms(n.endsWith('near'));
  if(n==='coat_panel_near'||n==='coat_panel_far'||n==='skirt')tr=()=>{body();rigPivot(180,280,.015*Math.sin(ph+.6)*w)};
  if(n==='scarf_tail')tr=()=>{body();rigPivot(170,196,.035*Math.sin(ph-.7)*w)};
  if(n==='satchel'||n==='bag_strap')tr=()=>{body();rigPivot(170,200,-.02*Math.sin(ph)*w)};
- if(blink&&n.startsWith('eye_')){g.save();head();const m=q.pivot;g.translate(0,m[1]);g.scale(1,.16);g.translate(0,-m[1]);drawRigPart(n);g.restore()}else drawRigPart(n,tr);
+ if(n.startsWith('eye_')||n.startsWith('brow_'))continue;
+ if(n==='mouth'){g.save();head();drawExpression(blink);g.restore();continue}
+ drawRigPart(n,tr);
  }
  g.restore();
+}
+return drawLayeredHero;
+}
+const drawLayeredHero=makeHeroRenderer(g);
+function preparePortrait(){
+ if(!ready(rigAtlas))return;
+ const portrait=document.createElement('canvas');
+ portrait.width=360;portrait.height=510;
+ const ctx=portrait.getContext('2d');
+ ctx.scale(1/.30,1/.30);
+ makeHeroRenderer(ctx)(54,126,1);
+ const url=portrait.toDataURL();
+ portraits['你']=url;
+ $('.status img').src=url;
 }
 drawAnimatedHero=drawLayeredHero;
 const rigUpdate=update;update=function(dt){const x=p?.x||0,y=p?.y||0;rigUpdate(dt);rigStep(dt,(p?.x||0)-x,(p?.y||0)-y)};
