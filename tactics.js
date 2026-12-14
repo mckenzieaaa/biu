@@ -260,14 +260,14 @@ function paintTactics(){
   const danger=state.units.some(unit=>unit.hp>0&&!unit.skip&&unit.mark?.x===x&&unit.mark.y===y);
   const active=state.phase==='play'&&(skill?canCast(skill,x,y):!!movementPath(x,y));
   const tag=foe?foe.name+(foe.skip?' · 打断':foe.offBalance?' · 失衡':''):self?'你':'';
-  const actor=foe?.id==='rival'?'<img src="assets/npc-rival-v1.webp" alt="">':self?'<img src="assets/hero-rig/standing.webp" alt="">':foe?'<span class="training-doll">偶</span>':'';
+  const actor=foe?.id==='rival'?'<img src="assets/npc-rival-v1.webp" alt="">':self?'<img src="'+portraits['你']+'"  alt="">':foe?'<span class="training-doll">偶</span>':'';
   board+='<button class="tac-cell '+(surface||'')+(danger?' danger':'')+(active?' valid':'')+'" aria-label="第 '+(y+1)+' 行第 '+(x+1)+' 列 '+tag+' '+(terrainNames[surface]||'')+(danger?' 攻击预告':'')+'" onclick="playCell('+x+','+y+')">'+actor+(tag?'<b>'+tag+(foe?' '+foe.hp:'')+'</b>':'')+(surface?'<em>'+terrainNames[surface]+'</em>':'')+'</button>';
  }
  const cards=skills.map(item=>'<button title="'+item.tip+'" aria-pressed="'+(state.selection===item.id)+'" '+(state.ap<item.cost||state.used.has(item.id)||state.phase!=='play'?'disabled ':'')+'onclick="selectTactics(\''+item.id+'\')"><b>'+item.name+'</b><small>'+item.cost+' AP</small></button>').join('');
  const result=state.phase==='won'?'试招获胜':state.phase==='lost'?'这一阵失手了':'第 '+state.round+' 回合';
  const action=state.phase==='play'?'<button class="tac-end" onclick="endTacticsTurn()">结束回合</button>':'<button class="tac-end" onclick="openTactics('+state.practice+','+state.rematch+')">再试一局</button>';
  const tip=skill?skill.tip:'点高亮空格移动，每格 1 AP。红框是下回合的攻击位置。';
- showOverlay('<section class="tac-panel paper" role="dialog" aria-label="演武场回合制战斗"><header class="tac-header"><div><span class="eyebrow">杂役院 · 演武场</span><h1>'+result+'</h1></div><div>行动力 <strong>'+state.ap+' / 6</strong><br>体力 '+state.hp+' / 100'+(state.shield?' · 护盾 '+state.shield:'')+'</div><button onclick="exitTactics()">离开</button></header><div class="tac-grid">'+board+'</div><div class="tac-note" aria-live="polite">'+state.log.slice(-2).join(' ')+'</div><div class="tac-bar"><button aria-pressed="'+(state.selection==='move')+'" onclick="selectTactics(\'move\')"><b>移动</b><small>1 AP／格</small></button>'+cards+'</div><footer class="tac-footer"><span>'+tip+'<br><small>试试 泼油 → 火折，或 泼水 → 凝霜／震雷。击败沈砚即可取胜。</small></span>'+action+'</footer></section>','tac-overlay');
+ showOverlay('<section class="tac-panel paper" role="dialog" aria-label="演武场回合制战斗"><header class="tac-header"><div><span class="eyebrow">杂役院 · 演武场</span><h1>'+result+'</h1></div><div>行动力 <strong>'+state.ap+' / 6</strong><br>体力 '+state.hp+' / 100'+(state.shield?' · 护盾 '+state.shield:'')+'</div><button onclick="exitTactics()">离开</button></header><div class="tac-grid">'+board+'</div><div class="tac-note" aria-live="polite">'+state.log.slice(-2).join(' ')+'</div><div class="tac-bar"><button aria-pressed="'+(state.selection==='move')+'" onclick="selectTactics(\'move\')"><b>移动</b><small>1 AP／格</small></button>'+cards+'</div><footer class="tac-footer"><span>'+tip+'</span>'+action+'</footer></section>','tac-overlay');
 }
 const explorationKeydown=onkeydown;
 onkeydown=function(event){
