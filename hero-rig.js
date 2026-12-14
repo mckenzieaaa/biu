@@ -42,7 +42,12 @@ function drawLayeredHero(x,y,face){const complete=heroRigData.every(q=>ready(rig
  const w=rigMotion.weight,ph=rigMotion.phase*Math.PI*2,cast=heroAnim.cast,ct=cast?cast.elapsed/cast.duration:0,spell=cast?(ct<.45?ct/.45:ct<.68?1:Math.max(0,(1-ct)/.32)):0,nearFoot=gaitAt(rigMotion.phase),farFoot=gaitAt(rigMotion.phase+.5),bodyY=Math.max(hipDrop(nearFoot),hipDrop(farFoot),4*w)+1.2*w*Math.cos(ph*2),armSwing=.135*Math.sin(ph)*w,blink=(rigMotion.clock%4.7)>4.55;face=cast?cast.face:rigMotion.turn;
  g.save();g.translate(x,y+22);g.scale(face*.30,.30);g.translate(-170,-487);rigLeg('far',farFoot,bodyY);rigLeg('near',nearFoot,bodyY);
  const body=()=>{g.translate(0,bodyY);rigPivot(180,345,.012*Math.sin(ph)*w-.012*spell)};
- const head=()=>{body();rigPivot(205,160,-.009*Math.sin(ph-.4)*w)};
+ // Keep the chin over the scarf and let the gaze counter the torso sway.
+ const head=()=>{
+  body();
+  g.translate(-14,3);
+  rigPivot(205,184,-.012*Math.sin(ph)*w+.003*Math.sin(2*ph)*w);
+ };
  const arms=(near)=>{body();rigPivot(near?137:245,near?210:212,(near?armSwing:-armSwing)-(near?1.03:.35)*spell)};
  const skip=/^(thigh|calf|boot)_/;
  for(const q of heroRigData){const n=q.name;if(skip.test(n)||n==='star_brooch')continue;let tr=body;
